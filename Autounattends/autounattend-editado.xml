@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AutoUnattend-Ultimate (Silencioso) - Windows 10/11, 32 e 64 bits (x86/amd64), pt-BR
+  Edite: conta de usuario, chave/edicao, idioma, fuso horario (procure por "EDITAR").
+  Os scripts ficam embutidos em <Extensions> e sao extraidos para C:\Windows\Setup\Scripts
+  Logs: C:\Windows\Setup\Scripts\Logs
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <!-- ===================== PASSE 1: windowsPE ===================== -->
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <SetupUILanguage>
+        <UILanguage>pt-BR</UILanguage>
+      </SetupUILanguage>
+      <InputLocale>0416:00010416</InputLocale>
+      <SystemLocale>pt-BR</SystemLocale>
+      <UILanguage>pt-BR</UILanguage>
+      <UserLocale>pt-BR</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="x86" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <SetupUILanguage>
+        <UILanguage>pt-BR</UILanguage>
+      </SetupUILanguage>
+      <InputLocale>0416:00010416</InputLocale>
+      <SystemLocale>pt-BR</SystemLocale>
+      <UILanguage>pt-BR</UILanguage>
+      <UserLocale>pt-BR</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <ImageInstall>
+        <OSImage>
+          <InstallFrom>
+            <MetaData wcm:action="add">
+              <Key>/IMAGE/NAME</Key>
+              <Value>Windows 10 Pro</Value>
+            </MetaData>
+          </InstallFrom>
+          <WillShowUI>OnError</WillShowUI>
+        </OSImage>
+      </ImageInstall>
+      <RunSynchronous>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Path>cmd.exe /c &quot;echo @echo off &gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Path>cmd.exe /c &quot;echo for %%i in (C D E F G H I J K L M N O P) do ( &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <Path>cmd.exe /c &quot;echo ^  if exist %%i:\script-diskpart.bat ( &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>4</Order>
+          <Path>cmd.exe /c &quot;echo ^    cd /D %%i: &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>5</Order>
+          <Path>cmd.exe /c &quot;echo ^    call %%i:\script-diskpart.bat &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>6</Order>
+          <Path>cmd.exe /c &quot;echo ^  ) &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>7</Order>
+          <Path>cmd.exe /c &quot;echo ) &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>8</Order>
+          <Path>cmd.exe /c &quot;echo if exist X:\script-diskpart.txt ( diskpart /s X:\script-diskpart.txt ) &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>9</Order>
+          <Path>cmd.exe /c start /wait cmd.exe /c X:\Sources\disk-partitioning.bat</Path>
+        </RunSynchronousCommand>
+      </RunSynchronous>
+      <UserData>
+        <ProductKey>
+          <Key>VK7JG-NPHTM-C97JM-9MPGT-3V66T</Key>
+          <WillShowUI>OnError</WillShowUI>
+        </ProductKey>
+        <AcceptEula>true</AcceptEula>
+      </UserData>
+      <UseConfigurationSet>false</UseConfigurationSet>
+    </component>
+    <component name="Microsoft-Windows-Setup" processorArchitecture="x86" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <ImageInstall>
+        <OSImage>
+          <InstallFrom>
+            <MetaData wcm:action="add">
+              <Key>/IMAGE/NAME</Key>
+              <Value>Windows 10 Pro</Value>
+            </MetaData>
+          </InstallFrom>
+          <WillShowUI>OnError</WillShowUI>
+        </OSImage>
+      </ImageInstall>
+      <RunSynchronous>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Path>cmd.exe /c &quot;echo @echo off &gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Path>cmd.exe /c &quot;echo for %%i in (C D E F G H I J K L M N O P) do ( &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <Path>cmd.exe /c &quot;echo ^  if exist %%i:\script-diskpart.bat ( &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>4</Order>
+          <Path>cmd.exe /c &quot;echo ^    cd /D %%i: &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>5</Order>
+          <Path>cmd.exe /c &quot;echo ^    call %%i:\script-diskpart.bat &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>6</Order>
+          <Path>cmd.exe /c &quot;echo ^  ) &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>7</Order>
+          <Path>cmd.exe /c &quot;echo ) &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>8</Order>
+          <Path>cmd.exe /c &quot;echo if exist X:\script-diskpart.txt ( diskpart /s X:\script-diskpart.txt ) &gt;&gt; X:\Sources\disk-partitioning.bat&quot;</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>9</Order>
+          <Path>cmd.exe /c start /wait cmd.exe /c X:\Sources\disk-partitioning.bat</Path>
+        </RunSynchronousCommand>
+      </RunSynchronous>
+      <UserData>
+        <ProductKey>
+          <Key>VK7JG-NPHTM-C97JM-9MPGT-3V66T</Key>
+          <WillShowUI>OnError</WillShowUI>
+        </ProductKey>
+        <AcceptEula>true</AcceptEula>
+      </UserData>
+      <UseConfigurationSet>false</UseConfigurationSet>
+    </component>
+  </settings>
+
+  <!-- ===================== PASSE 4: specialize ===================== -->
+  <settings pass="specialize">
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <ComputerName>*</ComputerName>
+      <!-- EDITAR: fuso horario -->
+      <TimeZone>E. South America Standard Time</TimeZone>
+    </component>
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="x86" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <ComputerName>*</ComputerName>
+      <!-- EDITAR: fuso horario -->
+      <TimeZone>E. South America Standard Time</TimeZone>
+    </component>
+    <component name="Microsoft-Windows-Deployment" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <RunSynchronous>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Path>powershell.exe -NoProfile -Command "$xml = [xml]::new(); $xml.Load('C:\Windows\Panther\unattend.xml'); $sb = [scriptblock]::Create( $xml.unattend.Extensions.ExtractScript ); Invoke-Command -ScriptBlock $sb -ArgumentList $xml;"</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Path>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Remover-Bloatware.ps1"</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <Path>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Registro-Sistema.ps1"</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>4</Order>
+          <Path>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Menu-Contexto.ps1"</Path>
+        </RunSynchronousCommand>
+      </RunSynchronous>
+    </component>
+    <component name="Microsoft-Windows-Deployment" processorArchitecture="x86" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <RunSynchronous>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Path>powershell.exe -NoProfile -Command "$xml = [xml]::new(); $xml.Load('C:\Windows\Panther\unattend.xml'); $sb = [scriptblock]::Create( $xml.unattend.Extensions.ExtractScript ); Invoke-Command -ScriptBlock $sb -ArgumentList $xml;"</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Path>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Remover-Bloatware.ps1"</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <Path>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Registro-Sistema.ps1"</Path>
+        </RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add">
+          <Order>4</Order>
+          <Path>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Menu-Contexto.ps1"</Path>
+        </RunSynchronousCommand>
+      </RunSynchronous>
+    </component>
+  </settings>
+
+  <!-- ===================== PASSE 7: oobeSystem ===================== -->
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <InputLocale>0416:00010416</InputLocale>
+      <SystemLocale>pt-BR</SystemLocale>
+      <UILanguage>pt-BR</UILanguage>
+      <UserLocale>pt-BR</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="x86" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <InputLocale>0416:00010416</InputLocale>
+      <SystemLocale>pt-BR</SystemLocale>
+      <UILanguage>pt-BR</UILanguage>
+      <UserLocale>pt-BR</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideLocalAccountScreen>true</HideLocalAccountScreen>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+      <!-- EDITAR: nome e senha da conta local (senha vazia = sem senha; defina uma depois) -->
+      <UserAccounts>
+        <LocalAccounts>
+          <LocalAccount wcm:action="add">
+            <Name>Usuario</Name>
+            <DisplayName>Usuario</DisplayName>
+            <Group>Administrators</Group>
+            <Password>
+              <Value></Value>
+              <PlainText>true</PlainText>
+            </Password>
+          </LocalAccount>
+        </LocalAccounts>
+      </UserAccounts>
+      <AutoLogon>
+        <Enabled>true</Enabled>
+        <LogonCount>1</LogonCount>
+        <Username>Usuario</Username>
+        <Password>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </Password>
+      </AutoLogon>
+      <FirstLogonCommands>
+        <SynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Description>Windows Update, Firewall, Defender e desempenho</Description>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Configurar-Sistema.ps1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Description>Instalar Explorer++</Description>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Instalar-ExplorerPP.ps1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <Description>Atalhos da area de trabalho</Description>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Atalhos-Desktop.ps1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>4</Order>
+          <Description>Reiniciar o Windows</Description>
+          <CommandLine>shutdown.exe /r /t 30 /c "Configuracao concluida. Reiniciando..."</CommandLine>
+        </SynchronousCommand>
+      </FirstLogonCommands>
+    </component>
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="x86" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideLocalAccountScreen>true</HideLocalAccountScreen>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+      <!-- EDITAR: nome e senha da conta local (senha vazia = sem senha; defina uma depois) -->
+      <UserAccounts>
+        <LocalAccounts>
+          <LocalAccount wcm:action="add">
+            <Name>Usuario</Name>
+            <DisplayName>Usuario</DisplayName>
+            <Group>Administrators</Group>
+            <Password>
+              <Value></Value>
+              <PlainText>true</PlainText>
+            </Password>
+          </LocalAccount>
+        </LocalAccounts>
+      </UserAccounts>
+      <AutoLogon>
+        <Enabled>true</Enabled>
+        <LogonCount>1</LogonCount>
+        <Username>Usuario</Username>
+        <Password>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </Password>
+      </AutoLogon>
+      <FirstLogonCommands>
+        <SynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Description>Windows Update, Firewall, Defender e desempenho</Description>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Configurar-Sistema.ps1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Description>Instalar Explorer++</Description>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Instalar-ExplorerPP.ps1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <Description>Atalhos da area de trabalho</Description>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Windows\Setup\Scripts\Atalhos-Desktop.ps1"</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>4</Order>
+          <Description>Reiniciar o Windows</Description>
+          <CommandLine>shutdown.exe /r /t 30 /c "Configuracao concluida. Reiniciando..."</CommandLine>
+        </SynchronousCommand>
+      </FirstLogonCommands>
+    </component>
+  </settings>
+
+  <!-- ===================== SCRIPTS EMBUTIDOS ===================== -->
+  <Extensions xmlns="urn:autounattend-ultimate">
+
+    <ExtractScript>
+param([xml] $Document);
+foreach( $file in $Document.unattend.Extensions.File ) {
+  $path = [System.Environment]::ExpandEnvironmentVariables( $file.GetAttribute( 'path' ) );
+  New-Item -Path $path -ItemType 'File' -Force | Out-Null;
+  $encoding = switch( [System.IO.Path]::GetExtension( $path ) ) {
+    { $_ -in '.ps1', '.xml' } { [System.Text.Encoding]::UTF8 }
+    { $_ -in '.reg', '.vbs', '.js' } { [System.Text.UnicodeEncoding]::new( $false, $true ) }
+    default { [System.Text.Encoding]::Default }
+  };
+  $bytes = $encoding.GetPreamble() + $encoding.GetBytes( $file.InnerText.Trim() );
+  [System.IO.File]::WriteAllBytes( $path, $bytes );
+}
+    </ExtractScript>
+
+    <!-- ============ 1. REMOVER BLOATWARE / PACOTES / CAPABILITIES / FEATURES ============ -->
+    <File path="C:\Windows\Setup\Scripts\Remover-Bloatware.ps1"><![CDATA[
+$ErrorActionPreference = 'SilentlyContinue'
+New-Item -ItemType Directory -Force -Path 'C:\Windows\Setup\Scripts\Logs' | Out-Null
+Start-Transcript -Path 'C:\Windows\Setup\Scripts\Logs\bloatware.log' -Force | Out-Null
+
+# ---- Apps (AppX) a remover. Edite a lista conforme preferir ----
+$apps = @(
+  'Microsoft.549981C3F5F10','Microsoft.BingNews','Microsoft.BingWeather','Microsoft.BingSearch',
+  'Microsoft.Copilot','Microsoft.GamingApp','Microsoft.GetHelp','Microsoft.Getstarted',
+  'Microsoft.MicrosoftOfficeHub','Microsoft.MicrosoftSolitaireCollection','Microsoft.People',
+  'Microsoft.PowerAutomateDesktop','Microsoft.Todos','Microsoft.WindowsFeedbackHub','Microsoft.WindowsMaps',
+  'Microsoft.Xbox.TCUI','Microsoft.XboxGameOverlay','Microsoft.XboxGamingOverlay','Microsoft.XboxIdentityProvider',
+  'Microsoft.XboxSpeechToTextOverlay','Microsoft.YourPhone','Microsoft.ZuneMusic','Microsoft.ZuneVideo',
+  'MicrosoftCorporationII.MicrosoftFamily','MicrosoftTeams','MSTeams','Clipchamp.Clipchamp',
+  'Microsoft.OutlookForWindows','Microsoft.Windows.DevHome','microsoft.windowscommunicationsapps',
+  'Microsoft.MixedReality.Portal','Microsoft.SkypeApp','Microsoft.Microsoft3DViewer','Microsoft.Print3D',
+  'MicrosoftWindows.CrossDevice','Microsoft.MicrosoftJournal','Microsoft.Wallet'
+)
+Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -in $apps } | ForEach-Object {
+  Remove-AppxProvisionedPackage -Online -AllUsers -PackageName $_.PackageName | Out-Null
+}
+Get-AppxPackage -AllUsers | Where-Object { $_.Name -in $apps } | ForEach-Object {
+  Remove-AppxPackage -AllUsers -Package $_.PackageFullName | Out-Null
+}
+
+# ---- Capabilities (prefixos) ----
+$caps = @('Browser.InternetExplorer','MathRecognizer','App.StepsRecorder','Microsoft.Windows.WordPad','Media.WindowsMediaPlayer','Print.Fax.Scan')
+Get-WindowsCapability -Online | Where-Object State -eq 'Installed' | ForEach-Object {
+  $n = $_.Name
+  if ($caps | Where-Object { $n -like "$_*" }) { Remove-WindowsCapability -Online -Name $n | Out-Null }
+}
+
+# ---- Recursos opcionais (Features) ----
+$feats = @('MicrosoftWindowsPowerShellV2Root','MicrosoftWindowsPowerShellV2','WorkFolders-Client',
+           'Printing-XPSServices-Features','FaxServicesClientPackage','SMB1Protocol','SMB1Protocol-Client',
+           'SMB1Protocol-Server','Internet-Explorer-Optional-amd64','TFTP','Recall')
+Get-WindowsOptionalFeature -Online | Where-Object { $_.State -eq 'Enabled' -and $_.FeatureName -in $feats } | ForEach-Object {
+  Disable-WindowsOptionalFeature -Online -FeatureName $_.FeatureName -NoRestart | Out-Null
+}
+
+# ---- OneDrive ----
+foreach ($od in "$env:SystemRoot\SysWOW64\OneDriveSetup.exe","$env:SystemRoot\System32\OneDriveSetup.exe") {
+  if (Test-Path $od) { Start-Process $od -ArgumentList '/uninstall' -Wait; break }
+}
+Stop-Transcript | Out-Null
+]]></File>
+
+    <!-- ============ 2. REGISTRO DO SISTEMA (HKLM) + PERFIL PADRAO ============ -->
+    <File path="C:\Windows\Setup\Scripts\Registro-Sistema.ps1"><![CDATA[
+$ErrorActionPreference = 'SilentlyContinue'
+New-Item -ItemType Directory -Force -Path 'C:\Windows\Setup\Scripts\Logs' | Out-Null
+Start-Transcript -Path 'C:\Windows\Setup\Scripts\Logs\registro-sistema.log' -Force | Out-Null
+
+function Set-Reg {
+  param($Path, $Name, $Value, $Type = 'DWord')
+  $p = "HKLM:\$Path"
+  if (-not (Test-Path $p)) { New-Item -Path $p -Force | Out-Null }
+  New-ItemProperty -Path $p -Name $Name -Value $Value -PropertyType $Type -Force | Out-Null
+}
+
+# Sem propaganda / sugestoes / recursos de consumidor
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\CloudContent' 'DisableWindowsConsumerFeatures' 1
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\CloudContent' 'DisableCloudOptimizedContent' 1
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\CloudContent' 'DisableSoftLanding' 1
+# Widgets, Copilot, Recall, Cortana, pesquisa na web
+Set-Reg 'SOFTWARE\Policies\Microsoft\Dsh' 'AllowNewsAndInterests' 0
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\WindowsCopilot' 'TurnOffWindowsCopilot' 1
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\WindowsAI' 'DisableAIDataAnalysis' 1
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\Windows Search' 'AllowCortana' 0
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\Windows Search' 'DisableWebSearch' 1
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\Windows Search' 'ConnectedSearchUseWeb' 0
+# Telemetria minima
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\DataCollection' 'AllowTelemetry' 0
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\DataCollection' 'DoNotShowFeedbackNotifications' 1
+# Apps em segundo plano / Game DVR
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\AppPrivacy' 'LetAppsRunInBackground' 2
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\GameDVR' 'AllowGameDVR' 0
+# Edge: sem pre-carregamento nem execucao em segundo plano
+Set-Reg 'SOFTWARE\Policies\Microsoft\Edge' 'StartupBoostEnabled' 0
+Set-Reg 'SOFTWARE\Policies\Microsoft\Edge' 'BackgroundModeEnabled' 0
+Set-Reg 'SOFTWARE\Policies\Microsoft\Edge' 'HideFirstRunExperience' 1
+# Desempenho: sem atraso de inicializacao, desligamento mais rapido
+Set-Reg 'SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Serialize' 'StartupDelayInMSec' 0
+Set-Reg 'SYSTEM\CurrentControlSet\Control' 'WaitToKillServiceTimeout' '5000' 'String'
+
+# Servicos desnecessarios
+foreach ($s in 'DiagTrack','dmwappushservice','MapsBroker','RetailDemo') {
+  Set-Service -Name $s -StartupType Disabled
+  Stop-Service -Name $s -Force
+}
+
+# ---- Windows 10: Menu Iniciar sem blocos (layout vazio para novos usuarios) ----
+if ([Environment]::OSVersion.Version.Build -lt 22000) {
+  $dl = 'C:\Users\Default\AppData\Local\Microsoft\Windows\Shell'
+  New-Item -ItemType Directory -Force -Path $dl | Out-Null
+  @'
+<LayoutModificationTemplate Version="1" xmlns="http://schemas.microsoft.com/Start/2014/LayoutModification">
+  <LayoutOptions StartTileGroupCellWidth="6" />
+  <DefaultLayoutOverride>
+    <StartLayoutCollection>
+      <defaultlayout:StartLayout GroupCellWidth="6" xmlns:defaultlayout="http://schemas.microsoft.com/Start/2014/FullDefaultLayout" />
+    </StartLayoutCollection>
+  </DefaultLayoutOverride>
+</LayoutModificationTemplate>
+'@ | Set-Content -Path "$dl\LayoutModification.xml" -Encoding UTF8
+}
+
+# ---- Perfil padrao: todo usuario novo (inclusive o primeiro) herda as personalizacoes ----
+reg load HKU\DefUser "C:\Users\Default\NTUSER.DAT" | Out-Null
+try {
+  & "$PSScriptRoot\Registro-Usuario.ps1" -Hive 'Registry::HKEY_USERS\DefUser'
+  Remove-ItemProperty -Path 'Registry::HKEY_USERS\DefUser\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'OneDriveSetup'
+} finally {
+  [gc]::Collect(); Start-Sleep -Seconds 2
+  reg unload HKU\DefUser | Out-Null
+}
+Stop-Transcript | Out-Null
+]]></File>
+
+    <!-- ============ 3. PERSONALIZACAO DO USUARIO (menu iniciar, barra, tema, etc.) ============ -->
+    <File path="C:\Windows\Setup\Scripts\Registro-Usuario.ps1"><![CDATA[
+param([string]$Hive = 'HKCU:')
+$ErrorActionPreference = 'SilentlyContinue'
+
+# ===== PERSONALIZE AQUI =====
+$IconesPequenos   = $true          # barra de tarefas com icones pequenos
+$AutoOcultarBarra = $true          # barra de tarefas some automaticamente
+$AccentABGR       = 0xFFD47800     # cor de destaque (formato AABBGGRR). Aqui: azul #0078D4
+# ============================
+
+function Set-Reg {
+  param($Path, $Name, $Value, $Type = 'DWord')
+  $p = "$Hive\$Path"
+  if (-not (Test-Path $p)) { New-Item -Path $p -Force | Out-Null }
+  New-ItemProperty -Path $p -Name $Name -Value $Value -PropertyType $Type -Force | Out-Null
+}
+
+# ---- Menu Iniciar limpo (sem propaganda/sugestoes) e exibindo usados recentemente ----
+$cdm = 'Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'
+foreach ($n in 'ContentDeliveryAllowed','FeatureManagementEnabled','OemPreInstalledAppsEnabled','PreInstalledAppsEnabled',
+               'PreInstalledAppsEverEnabled','SilentInstalledAppsEnabled','SoftLandingEnabled','SystemPaneSuggestionsEnabled',
+               'RotatingLockScreenOverlayEnabled','SubscribedContentEnabled','SubscribedContent-310093Enabled',
+               'SubscribedContent-338387Enabled','SubscribedContent-338388Enabled','SubscribedContent-338389Enabled',
+               'SubscribedContent-338393Enabled','SubscribedContent-353694Enabled','SubscribedContent-353696Enabled',
+               'SubscribedContent-353698Enabled','SubscribedContent-88000326Enabled') { Set-Reg $cdm $n 0 }
+
+$adv = 'Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+Set-Reg $adv 'Start_IrisRecommendations' 0     # sem dicas/promocoes no Iniciar
+Set-Reg $adv 'Start_AccountNotifications' 0
+Set-Reg $adv 'Start_TrackProgs' 1              # mostrar programas usados recentemente
+Set-Reg $adv 'Start_TrackDocs' 1               # mostrar itens/arquivos recentes
+Set-Reg $adv 'Start_Layout' 2                  # mais "Recomendados", menos blocos fixados
+Set-Reg $adv 'ShowSyncProviderNotifications' 0
+Set-Reg 'Software\Microsoft\Windows\CurrentVersion\Search' 'BingSearchEnabled' 0
+Set-Reg 'Software\Policies\Microsoft\Windows\Explorer' 'DisableSearchBoxSuggestions' 1
+Set-Reg 'Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement' 'ScoobeSystemSettingEnabled' 0
+
+# ---- Barra de tarefas ----
+Set-Reg $adv 'ShowTaskViewButton' 0
+Set-Reg $adv 'TaskbarDa' 0
+Set-Reg $adv 'TaskbarMn' 0
+Set-Reg $adv 'TaskbarAnimations' 0
+if ($IconesPequenos) { Set-Reg $adv 'TaskbarSi' 0; Set-Reg $adv 'TaskbarSmallIcons' 1 }
+if ($AutoOcultarBarra) {
+  Set-Reg 'Software\Microsoft\Windows\CurrentVersion\RunOnce' 'TaskbarAutoHide' 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Windows\Setup\Scripts\Taskbar-AutoHide.ps1"' 'String'
+}
+
+# ---- Explorer ----
+Set-Reg $adv 'HideFileExt' 0
+Set-Reg $adv 'LaunchTo' 1
+
+# ---- Tema claro com cores definidas ----
+$pz = 'Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+Set-Reg $pz 'AppsUseLightTheme' 1
+Set-Reg $pz 'SystemUsesLightTheme' 1
+Set-Reg $pz 'EnableTransparency' 0
+Set-Reg $pz 'ColorPrevalence' 0
+Set-Reg 'Software\Microsoft\Windows\DWM' 'AccentColor' $AccentABGR
+Set-Reg 'Software\Microsoft\Windows\DWM' 'ColorizationColor' $AccentABGR
+Set-Reg 'Software\Microsoft\Windows\CurrentVersion\Explorer\Accent' 'AccentColorMenu' $AccentABGR
+
+# ---- Desempenho / privacidade ----
+Set-Reg 'Control Panel\Desktop' 'MenuShowDelay' '0' 'String'
+Set-Reg 'Control Panel\Desktop' 'WaitToKillAppTimeout' '5000' 'String'
+Set-Reg 'Control Panel\Desktop' 'HungAppTimeout' '3000' 'String'
+Set-Reg 'Software\Microsoft\Windows\CurrentVersion\GameDVR' 'AppCaptureEnabled' 0
+Set-Reg 'System\GameConfigStore' 'GameDVR_Enabled' 0
+Set-Reg 'Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' 'GlobalUserDisabled' 1
+Set-Reg 'Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo' 'Enabled' 0
+
+# ---- Menu de contexto classico (completo) no Windows 11 ----
+$cm = "$Hive\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32"
+New-Item -Path $cm -Force -Value '' | Out-Null
+]]></File>
+
+    <!-- ============ 4. MENU DE CONTEXTO ============ -->
+    <File path="C:\Windows\Setup\Scripts\Menu-Contexto.ps1"><![CDATA[
+$ErrorActionPreference = 'SilentlyContinue'
+$base = 'HKLM:\SOFTWARE\Classes'
+$dir  = 'C:\Windows\Setup\Scripts'
+
+function Add-Key($Path) { New-Item -Path $Path -Force | Out-Null }
+function Set-Val($Path, $Name, $Value) { New-ItemProperty -Path $Path -Name $Name -Value $Value -PropertyType String -Force | Out-Null }
+function Add-Cmd($Path, $Cmd) { New-Item -Path "$Path\command" -Force -Value $Cmd | Out-Null }
+
+# ---- Mover para / Copiar para ----
+$h = "$base\AllFilesystemObjects\shellex\ContextMenuHandlers"
+New-Item -Path "$h\CopiarPara" -Force -Value '{C2FBB630-2971-11D1-A18C-00C04FD75D13}' | Out-Null
+New-Item -Path "$h\MoverPara"  -Force -Value '{C2FBB631-2971-11D1-A18C-00C04FD75D13}' | Out-Null
+
+# ---- Abrir com CMD / PowerShell (usuario e administrador) ----
+$cmdUser  = 'cmd.exe /s /k pushd "%V"'
+$cmdAdmin = @'
+powershell.exe -NoProfile -WindowStyle Hidden -Command "Start-Process cmd.exe -ArgumentList '/k','cd /d \"%V\"' -Verb RunAs"
+'@
+$psUser = @'
+powershell.exe -NoExit -Command "Set-Location -LiteralPath '%V'"
+'@
+$psAdmin = @'
+powershell.exe -NoProfile -WindowStyle Hidden -Command "Start-Process powershell.exe -ArgumentList '-NoExit','-Command','Set-Location -LiteralPath ''%V''' -Verb RunAs"
+'@
+$itens = @(
+  @{ K='1cmd';   Nome='CMD (usuário)';          Cmd=$cmdUser;  Icon='cmd.exe';        Admin=$false },
+  @{ K='2cmdA';  Nome='CMD (administrador)';    Cmd=$cmdAdmin; Icon='cmd.exe';        Admin=$true  },
+  @{ K='3ps';    Nome='PowerShell (usuário)';   Cmd=$psUser;   Icon='powershell.exe'; Admin=$false },
+  @{ K='4psA';   Nome='PowerShell (administrador)'; Cmd=$psAdmin; Icon='powershell.exe'; Admin=$true }
+)
+foreach ($t in 'Directory\Background\shell','Directory\shell') {
+  $p = "$base\$t\AbrirCom"
+  Add-Key $p
+  Set-Val $p 'MUIVerb' 'Abrir com...'
+  Set-Val $p 'SubCommands' ''
+  Set-Val $p 'Icon' 'cmd.exe'
+  Set-Val $p 'Position' 'Top'
+  foreach ($i in $itens) {
+    $s = "$p\shell\$($i.K)"
+    Add-Key $s
+    Set-Val $s 'MUIVerb' $i.Nome
+    Set-Val $s 'Icon' $i.Icon
+    if ($i.Admin) { Set-Val $s 'HasLUAShield' '' }
+    Add-Cmd $s $i.Cmd
+  }
+}
+
+# ---- Renomear com data/hora (arquivos e pastas) ----
+$r = "$base\AllFilesystemObjects\shell\RenomearTimestamp"
+Add-Key $r
+Set-Val $r 'MUIVerb' 'Renomear com data e hora'
+Set-Val $r 'Icon' 'shell32.dll,-16764'
+Add-Cmd $r "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$dir\Renomear-Timestamp.ps1`" `"%1`""
+
+# ---- Limpar memoria (Windows 10/11, 32 e 64 bits) ----
+$m = "$base\Directory\Background\shell\LimparMemoria"
+Add-Key $m
+Set-Val $m 'MUIVerb' 'Limpar memória (RAM)'
+Set-Val $m 'Icon' 'shell32.dll,-16'
+Set-Val $m 'HasLUAShield' ''
+Add-Cmd $m "powershell.exe -NoProfile -WindowStyle Hidden -Command `"Start-Process powershell.exe -ArgumentList '-NoProfile','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File','$dir\Limpar-Memoria.ps1' -Verb RunAs`""
+]]></File>
+
+    <!-- ============ 5. WINDOWS UPDATE + FIREWALL + DEFENDER + ENERGIA ============ -->
+    <File path="C:\Windows\Setup\Scripts\Configurar-Sistema.ps1"><![CDATA[
+$ErrorActionPreference = 'SilentlyContinue'
+New-Item -ItemType Directory -Force -Path 'C:\Windows\Setup\Scripts\Logs' | Out-Null
+Start-Transcript -Path 'C:\Windows\Setup\Scripts\Logs\configurar-sistema.log' -Force | Out-Null
+
+# ===== PERSONALIZE AQUI =====
+$ExcluirDriversDoWU = $true   # impede que o Windows Update troque drivers automaticamente
+# ============================
+
+function Set-Reg {
+  param($Path, $Name, $Value, $Type = 'DWord')
+  $p = "HKLM:\$Path"
+  if (-not (Test-Path $p)) { New-Item -Path $p -Force | Out-Null }
+  New-ItemProperty -Path $p -Name $Name -Value $Value -PropertyType $Type -Force | Out-Null
+}
+
+# ---- Windows Update (continua ativo) ----
+$wu = 'SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
+if ($ExcluirDriversDoWU) { Set-Reg $wu 'ExcludeWUDriversInQualityUpdate' 1 }
+Set-Reg "$wu\AU" 'NoAutoRebootWithLoggedOnUsers' 1
+Set-Reg 'SOFTWARE\Microsoft\WindowsUpdate\UX\Settings' 'AllowMUUpdateService' 1
+Set-Reg 'SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization' 'DODownloadMode' 0
+
+# ---- Firewall ativo em todos os perfis ----
+Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True -DefaultInboundAction Block -DefaultOutboundAction Allow
+
+# ---- Microsoft Defender ativo, com menor impacto de desempenho ----
+Set-MpPreference -DisableRealtimeMonitoring $false
+Set-MpPreference -PUAProtection Enabled
+Set-MpPreference -MAPSReporting Advanced
+Set-MpPreference -SubmitSamplesConsent NeverSend
+Set-MpPreference -ScanAvgCPULoadFactor 20
+Set-MpPreference -DisableCatchupQuickScan $true
+Update-MpSignature
+
+# ---- Energia e disco ----
+if (Get-CimInstance Win32_Battery) { powercfg /setactive SCHEME_BALANCED } else { powercfg /setactive SCHEME_MIN }
+powercfg /h off                                  # desativa hibernacao/inicializacao rapida (libera GBs)
+fsutil behavior set disablelastaccess 1 | Out-Null
+Stop-Transcript | Out-Null
+]]></File>
+
+    <!-- ============ 6. EXPLORER++ (conforme arquitetura do Windows) ============ -->
+    <File path="C:\Windows\Setup\Scripts\Instalar-ExplorerPP.ps1"><![CDATA[
+$ErrorActionPreference = 'Stop'
+New-Item -ItemType Directory -Force -Path 'C:\Windows\Setup\Scripts\Logs' | Out-Null
+Start-Transcript -Path 'C:\Windows\Setup\Scripts\Logs\explorerpp.log' -Force | Out-Null
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+# ---- Arquitetura do Windows ----
+if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64') { $arch = 'ARM64' }
+elseif ([Environment]::Is64BitOperatingSystem) { $arch = 'x64' }
+else { $arch = 'x86' }
+
+function Get-File($Url, $Out) {
+  for ($i = 0; $i -lt 6; $i++) {
+    try { Invoke-WebRequest -Uri $Url -OutFile $Out -UseBasicParsing; return $true }
+    catch { Start-Sleep -Seconds 5 }
+  }
+  return $false
+}
+
+# ---- 1) Release do GitHub (programa e traducoes da MESMA versao) ----
+$exeUrl = $null; $trUrl = $null; $release = $null
+for ($i = 0; $i -lt 12 -and -not $release; $i++) {
+  try { $release = Invoke-RestMethod 'https://api.github.com/repos/derceg/explorerplusplus/releases/latest' -Headers @{ 'User-Agent' = 'AutoUnattend' } }
+  catch { Start-Sleep -Seconds 5 }
+}
+if ($release) {
+  $a = $release.assets | Where-Object { $_.name -like "explorerpp_$arch*.zip" -and $_.name -notlike '*pdb*' } | Select-Object -First 1
+  $t = $release.assets | Where-Object { $_.name -like '*translation*.zip' } | Select-Object -First 1
+  if ($a -and $t) { $exeUrl = $a.browser_download_url; $trUrl = $t.browser_download_url }
+}
+# ---- 2) Se o release nao trouxer as traducoes: build "latest" do site oficial (programa e traducoes da mesma build) ----
+if (-not $exeUrl) {
+  $exeUrl = "https://download.explorerplusplus.com/dev/latest/explorerpp_$($arch.ToLower()).zip"
+  $trUrl  = 'https://download.explorerplusplus.com/dev/latest/explorerpp_translations.zip'
+}
+
+$tmp  = Join-Path $env:TEMP 'xpp'
+$dest = Join-Path $env:ProgramFiles 'Explorer++'
+New-Item -ItemType Directory -Force -Path $tmp, $dest | Out-Null
+
+if (-not (Get-File $exeUrl "$tmp\app.zip")) { Write-Warning 'Sem internet: Explorer++ nao instalado.'; Stop-Transcript | Out-Null; exit 1 }
+Expand-Archive -Path "$tmp\app.zip" -DestinationPath $dest -Force
+$exe = Get-ChildItem -Path $dest -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -ieq 'Explorer++.exe' } | Select-Object -First 1
+if (-not $exe) { $exe = Get-ChildItem -Path $dest -Recurse -File -Filter '*.exe' -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'Explorer*' } | Select-Object -First 1 }
+if (-not $exe) {
+  Write-Warning 'Executavel do Explorer++ nao encontrado. Conteudo da pasta:'
+  Get-ChildItem -Path $dest -Recurse | Select-Object -ExpandProperty FullName
+  Stop-Transcript | Out-Null; exit 1
+}
+$exePath = $exe.FullName
+Write-Output "Executavel encontrado: $exePath"
+
+# ---- Traducoes: instala e escolhe o idioma do Windows (ex.: pt-BR -> tenta "ptbr" e depois "pt") ----
+$lang = $null
+try {
+  if (Get-File $trUrl "$tmp\tr.zip") {
+    Expand-Archive -Path "$tmp\tr.zip" -DestinationPath "$tmp\tr" -Force
+    $dlls = Get-ChildItem "$tmp\tr" -Filter '*.dll' -Recurse
+    $dlls | Copy-Item -Destination $exe.DirectoryName -Force
+    Write-Output ("Traducoes copiadas: " + (($dlls | ForEach-Object Name) -join ', '))
+    $ui = [System.Globalization.CultureInfo]::CurrentUICulture
+    $cands = @((($ui.Name -replace '[^a-zA-Z]', '').ToLower()), $ui.TwoLetterISOLanguageName.ToLower()) | Select-Object -Unique
+    foreach ($c in $cands) {
+      $m = $dlls | Where-Object { (($_.BaseName -replace '^Explorer\+\+', '') -replace '[^a-zA-Z]', '').ToLower() -eq $c } | Select-Object -First 1
+      if ($m) { $lang = ($m.BaseName -replace '^Explorer\+\+', ''); break }
+    }
+    Write-Output "Idioma do Windows: $($ui.Name) | Traducao escolhida: $lang"
+  }
+} catch { Write-Warning "Traducoes nao instaladas: $_" }
+
+# ---- Atalho no Menu Iniciar (com -l <idioma>, se houver traducao) ----
+$ws      = New-Object -ComObject WScript.Shell
+$lnkPath = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Explorer++.lnk'
+$lnk = $ws.CreateShortcut($lnkPath)
+$lnk.TargetPath       = $exePath
+$lnk.WorkingDirectory = Split-Path -Parent $exePath
+$lnk.IconLocation     = "$exePath,0"
+if ($lang) { $lnk.Arguments = "-l $lang" } else { $lnk.Arguments = '' }
+$lnk.Save()
+$chk = $ws.CreateShortcut($lnkPath)
+Write-Output "Atalho: $lnkPath -> $($chk.TargetPath) $($chk.Arguments)"
+
+Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+Stop-Transcript | Out-Null
+]]></File>
+
+    <!-- ============ 7. ATALHOS DA AREA DE TRABALHO ============ -->
+    <File path="C:\Windows\Setup\Scripts\Atalhos-Desktop.ps1"><![CDATA[
+$ErrorActionPreference = 'SilentlyContinue'
+$ws   = New-Object -ComObject WScript.Shell
+$desk = [Environment]::GetFolderPath('CommonDesktopDirectory')
+$ps   = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+
+function New-Shortcut($Nome, $Alvo, $Argumentos, $Icone) {
+  $l = $ws.CreateShortcut("$desk\$Nome.lnk")
+  $l.TargetPath = $Alvo
+  $l.Arguments = $Argumentos
+  $l.IconLocation = $Icone
+  $l.Save()
+}
+
+# Botao Desligar
+New-Shortcut 'Desligar' "$env:SystemRoot\System32\shutdown.exe" '/s /t 0' "$env:SystemRoot\System32\shell32.dll,27"
+# Limpa disco (executa como usuario normal, sem elevar)
+New-Shortcut 'Limpar disco' $ps '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Windows\Setup\Scripts\Limpa-Disco.ps1"' "$env:SystemRoot\System32\cleanmgr.exe,0"
+]]></File>
+
+    <!-- ============ 8. SCRIPT: LIMPA DISCO (usuario normal) ============ -->
+    <File path="C:\Windows\Setup\Scripts\Limpa-Disco.ps1"><![CDATA[
+Add-Type -AssemblyName PresentationFramework
+$antes = (Get-PSDrive C).Free
+$alvos = @($env:TEMP,
+           "$env:LOCALAPPDATA\Temp",
+           "$env:LOCALAPPDATA\Microsoft\Windows\INetCache",
+           "$env:LOCALAPPDATA\CrashDumps",
+           "$env:LOCALAPPDATA\D3DSCache") | Select-Object -Unique
+foreach ($a in $alvos) {
+  if (Test-Path $a) { Get-ChildItem -LiteralPath $a -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }
+}
+Get-ChildItem "$env:LOCALAPPDATA\Microsoft\Windows\Explorer" -Filter 'thumbcache_*.db' -Force -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+Clear-RecycleBin -Force -ErrorAction SilentlyContinue
+$liberado = [math]::Max(0, [math]::Round(((Get-PSDrive C).Free - $antes) / 1MB))
+[System.Windows.MessageBox]::Show("Limpeza concluída.`nEspaço liberado: $liberado MB", 'Limpar disco') | Out-Null
+]]></File>
+
+    <!-- ============ 9. SCRIPT: LIMPEZA DE MEMORIA (Windows 10/11, 32 e 64 bits) ============ -->
+    <File path="C:\Windows\Setup\Scripts\Limpar-Memoria.ps1"><![CDATA[
+# Funciona no Windows 10/11, 32 e 64 bits.
+# Se estiver em PowerShell 32 bits num Windows 64 bits (WOW64), relanca o PowerShell nativo.
+if ([Environment]::Is64BitOperatingSystem -and [IntPtr]::Size -eq 4) {
+  & "$env:windir\sysnative\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath
+  exit
+}
+Add-Type -AssemblyName PresentationFramework
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class MemClean {
+  [DllImport("ntdll.dll")] static extern uint NtSetSystemInformation(int cls, IntPtr info, int len);
+  [DllImport("advapi32.dll", SetLastError = true)] static extern bool OpenProcessToken(IntPtr h, uint access, out IntPtr tok);
+  [DllImport("advapi32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern bool LookupPrivilegeValue(string host, string name, out long luid);
+  [DllImport("advapi32.dll", SetLastError = true)] static extern bool AdjustTokenPrivileges(IntPtr tok, bool disableAll, ref TP tp, int len, IntPtr prev, IntPtr ret);
+  [DllImport("kernel32.dll")] static extern IntPtr GetCurrentProcess();
+  [StructLayout(LayoutKind.Sequential, Pack = 1)] struct TP { public int Count; public long Luid; public int Attr; }
+  public static void Priv(string name) {
+    IntPtr tok; OpenProcessToken(GetCurrentProcess(), 0x28, out tok);
+    TP tp = new TP(); tp.Count = 1; tp.Attr = 2;
+    long l; LookupPrivilegeValue(null, name, out l); tp.Luid = l;
+    AdjustTokenPrivileges(tok, false, ref tp, 0, IntPtr.Zero, IntPtr.Zero);
+  }
+  public static uint Run(int cmd) {
+    IntPtr p = Marshal.AllocHGlobal(4); Marshal.WriteInt32(p, cmd);
+    uint r = NtSetSystemInformation(80, p, 4); Marshal.FreeHGlobal(p); return r;
+  }
+}
+"@
+$antes = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory
+[MemClean]::Priv('SeProfileSingleProcessPrivilege')
+[MemClean]::Priv('SeIncreaseQuotaPrivilege')
+foreach ($c in 2,3,4) { [void][MemClean]::Run($c) }   # working sets, lista modificada, lista standby
+Start-Sleep -Seconds 1
+$depois = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory
+$mb = [math]::Max(0, [math]::Round(($depois - $antes) / 1024))
+[System.Windows.MessageBox]::Show("Memória limpa.`nRAM liberada: $mb MB", 'Limpar memória') | Out-Null
+]]></File>
+
+    <!-- ============ 10. SCRIPT: RENOMEAR COM TIMESTAMP ============ -->
+    <File path="C:\Windows\Setup\Scripts\Renomear-Timestamp.ps1"><![CDATA[
+param([string]$Path)
+if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { exit }
+$i  = Get-Item -LiteralPath $Path -Force
+$ts = (Get-Date).ToString('yyyyMMdd_HHmmss')
+if ($i.PSIsContainer) { $novo = "$($i.Name)_$ts" } else { $novo = "$($i.BaseName)_$ts$($i.Extension)" }
+Rename-Item -LiteralPath $i.FullName -NewName $novo
+]]></File>
+
+    <!-- ============ 11. SCRIPT: AUTO-OCULTAR BARRA DE TAREFAS ============ -->
+    <File path="C:\Windows\Setup\Scripts\Taskbar-AutoHide.ps1"><![CDATA[
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public class TB {
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int l, t, r, b; }
+  [StructLayout(LayoutKind.Sequential)] public struct APPBARDATA {
+    public uint cbSize; public IntPtr hWnd; public uint uCallbackMessage; public uint uEdge; public RECT rc; public IntPtr lParam;
+  }
+  [DllImport("shell32.dll")] static extern IntPtr SHAppBarMessage(uint msg, ref APPBARDATA d);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string w);
+  public static void AutoHide(bool on) {
+    APPBARDATA d = new APPBARDATA();
+    d.cbSize = (uint)Marshal.SizeOf(typeof(APPBARDATA));
+    d.hWnd = FindWindow("Shell_TrayWnd", null);
+    d.lParam = (IntPtr)(on ? 1 : 0);
+    SHAppBarMessage(0xA, ref d);
+  }
+}
+"@
+$t = 0
+while ([TB]::FindWindow('Shell_TrayWnd', $null) -eq [IntPtr]::Zero -and $t -lt 90) { Start-Sleep -Seconds 1; $t++ }
+Start-Sleep -Seconds 3
+[TB]::AutoHide($true)
+]]></File>
+
+  </Extensions>
+</unattend>
